@@ -1,0 +1,142 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Ghost publishing and
+    # blogging platform,
+    # packaged unmodified from
+    # the official ghost Docker
+    # Hub image, version-pinned
+    # to the
+    # 6.83.0-next-alpine3.24 tag
+    # for amd64 and arm64
+    # (verified from the Docker
+    # Hub API), not latest.
+    # MIT licensed (see
+    # upstream-LICENSE.txt);
+    # the Ghost name is a
+    # trademark of its owner
+    # (disclosed in all 26
+    # languages). One container,
+    # one published port, no
+    # external database (see
+    # environment below).
+    image: ghost:6.83.0-next-alpine3.24
+    container_name: __APP_ID__
+    restart: unless-stopped
+    # The image declares
+    # /home/ghost/content as its
+    # volume; the app data
+    # folder is mounted there
+    # and holds the embedded
+    # SQLite database
+    # (data/ghost.db), themes,
+    # images, settings and logs.
+    # Privacy: this folder holds
+    # all posts, members,
+    # settings and uploaded
+    # images, so anyone who can
+    # read it can read
+    # everything; keep it
+    # private. Deleting the app
+    # data folder deletes the
+    # whole site (disclosed in
+    # all 26 languages).
+    volumes:
+      - /Volume1/DockerAppData/__APP_ID__/data:/home/ghost/content
+    # Ghost site and admin
+    # (/ghost/) only (2368
+    # inside the container) at
+    # <NAS>:18494. On first
+    # access open /ghost/ and
+    # create the owner account
+    # immediately: until then
+    # anyone who can reach the
+    # port can claim the site.
+    # There is no default or
+    # fixed password. Plain
+    # unencrypted HTTP; trusted
+    # LAN only unless put
+    # behind your own HTTPS
+    # reverse proxy (disclosed
+    # in all 26 languages).
+    # This is the only
+    # published port.
+    ports:
+      - "18494:2368"
+    # Timezone, a loopback proxy
+    # bypass, the embedded
+    # SQLite database (Ghost
+    # normally expects MySQL;
+    # this package configures
+    # SQLite in the app data
+    # folder for a
+    # single-container NAS
+    # install, best for
+    # personal or small sites),
+    # and staff device
+    # verification turned off
+    # (it e-mails a login code,
+    # which would lock the owner
+    # out when no mail server is
+    # configured). No
+    # credentials are set here:
+    # the owner account is
+    # created on first access.
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - no_proxy=127.0.0.1,localhost
+      - database__client=sqlite3
+      - database__connection__filename=/home/ghost/content/data/ghost.db
+      - security__staffDeviceVerification=false
+    # user: "0:0" is DELIBERATE
+    # and only so the upstream
+    # entrypoint can prepare
+    # and chown the data folder
+    # and then drop privileges
+    # with gosu, so Ghost itself
+    # runs as the image's
+    # unprivileged uid/gid
+    # 1000:1000, exactly as
+    # upstream. No privileged
+    # mode, host networking or
+    # device access is needed
+    # (2368 is above the
+    # privileged port range).
+    # This root reason is
+    # disclosed in the .lang in
+    # all 26 languages and in
+    # the submission Remarks.
+    user: "0:0"
+    # Third-party connection
+    # disclosure: e-mail sending
+    # (SMTP or Mailgun), paid
+    # memberships (Stripe) and
+    # other integrations connect
+    # only if the owner
+    # configures them; by
+    # default mail uses direct
+    # sending, which may not
+    # deliver. The admin UI may
+    # load the signup-form
+    # script from the jsDelivr
+    # CDN, use Gravatar
+    # avatars, and contact Ghost
+    # embed/explore services.
+    # This is disclosed in the
+    # .lang in all 26 languages.
+    # The upstream entrypoint
+    # and command are kept
+    # unchanged (no entrypoint
+    # or command override).
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:2368/ghost/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18494
+    protocol: http
