@@ -1,9 +1,10 @@
 # ghost for TOS 7 (TerraMaster App Center package)
 
-A TOS 7 Docker application package for ghost 6.83.0-next-alpine3.24,
+A TOS 7 Docker application package for ghost 6.83.0-next-alpine3.24-1,
 packaged unmodified from the official upstream Docker image.
 Official site: https://github.com/TryGhost/Ghost
 Help / documentation: https://github.com/TryGhost/Ghost
+Source repository: https://github.com/fe2131-art/tos-ghost
 Publisher: fe2131-art
 
 ## Package contents
@@ -18,7 +19,7 @@ licence text (`upstream-LICENSE.txt`).
 
 ## Privacy policy
 
-Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data, and no data is shared with third parties except as stated in the third-party API disclosure below. Data is retained until the user deletes it in the application or uninstalls with data deletion; users can access, correct and delete their data through the application and the NAS file manager, which is also the deletion channel. Security measures: keep the NAS and this application updated and use it on a trusted network as described above. Licence: packaged unmodified from the official upstream Docker image under the MIT licence; the full licence text is in the public source repository (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party connection disclosure: Ghost e-mail sending (SMTP or Mailgun), paid memberships (Stripe) and other integrations connect only if the owner configures them; by default mail uses direct sending, which may not deliver. The admin UI may load the signup-form script from the jsDelivr CDN, use Gravatar avatars, and contact Ghost embed/explore services. On first access create the owner account at /ghost/ immediately: until then anyone who can reach the port can claim the site. Plain HTTP, trusted LAN only unless behind your own HTTPS reverse proxy. Root-start exemption: the container starts as root only so the upstream entrypoint can prepare and chown the TOS data folder; Ghost then runs as the unprivileged uid/gid 1000:1000 via gosu, exactly as upstream
+Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data. Retention period: data is retained only until the user deletes it in the application or uninstalls with data deletion; nothing is retained by the packager. User rights: users can access, correct and delete all of their data at any time through the application and the NAS file manager. Deletion channel: delete the data in the application, remove the app data folder in the NAS file manager, or uninstall with data deletion. Third-party sharing: no data is shared with third parties except as stated in the third-party API disclosure below, and the data actually sent at runtime is limited to what that disclosure states. Security measures: keep the NAS and this application updated, protect the NAS account with a strong password, and use the application on a trusted network as described above. Privacy policy URL: https://github.com/fe2131-art/tos-ghost#privacy-policy Licence: packaged unmodified from the official upstream Docker image under the MIT licence; the full licence text and attribution are in the public source repository https://github.com/fe2131-art/tos-ghost (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: by default Ghost checks updates.ghost.org for releases (sends only its version), and public pages load Portal/search from cdn.jsdelivr.net; avatars come from Gravatar. Mail (SMTP/Mailgun), Stripe and other integrations connect only if configured; default mail sends directly and may not deliver. No telemetry. Create the owner account at /ghost/ at first access, or anyone on the LAN can claim the site. Plain HTTP; trusted LAN only unless behind your own HTTPS proxy.
 
 ## Licence
 
@@ -29,4 +30,4 @@ trademarks belong to their owners.
 
 ## Third-party API disclosure
 
-Third-party connection disclosure: Ghost e-mail sending (SMTP or Mailgun), paid memberships (Stripe) and other integrations connect only if the owner configures them; by default mail uses direct sending, which may not deliver. The admin UI may load the signup-form script from the jsDelivr CDN, use Gravatar avatars, and contact Ghost embed/explore services. On first access create the owner account at /ghost/ immediately: until then anyone who can reach the port can claim the site. Plain HTTP, trusted LAN only unless behind your own HTTPS reverse proxy.
+Third-party API disclosure: by default Ghost checks updates.ghost.org for releases (sends only its version), and public pages load Portal/search from cdn.jsdelivr.net; avatars come from Gravatar. Mail (SMTP/Mailgun), Stripe and other integrations connect only if configured; default mail sends directly and may not deliver. No telemetry. Create the owner account at /ghost/ at first access, or anyone on the LAN can claim the site. Plain HTTP; trusted LAN only unless behind your own HTTPS proxy.
