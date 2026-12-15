@@ -89,25 +89,14 @@ services:
       - database__client=sqlite3
       - database__connection__filename=/home/ghost/content/data/ghost.db
       - security__staffDeviceVerification=false
-    # user: "0:0" is DELIBERATE
-    # and only so the upstream
-    # entrypoint can prepare
-    # and chown the data folder
-    # and then drop privileges
-    # with gosu, so Ghost itself
-    # runs as the image's
-    # unprivileged uid/gid
-    # 1000:1000, exactly as
-    # upstream. No privileged
-    # mode, host networking or
-    # device access is needed
-    # (2368 is above the
-    # privileged port range).
-    # This root reason is
-    # disclosed in the .lang in
-    # all 26 languages and in
-    # the submission Remarks.
-    user: "0:0"
+    # V1 remediation 2026-12-15 (campaign batch B4): runs as
+    # uid/gid 1000:1000 (node), the image's own unprivileged
+    # user. The TOS installer chowns the app data folder
+    # (/home/ghost/content) to this UID. The upstream
+    # entrypoint's own chown/gosu step is now a no-op for
+    # this UID; if it aborts on it, that must be caught at
+    # launch verification.
+    user: "1000:1000"
     # Third-party connection
     # disclosure: e-mail sending
     # (SMTP or Mailgun), paid
